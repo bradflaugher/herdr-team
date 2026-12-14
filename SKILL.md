@@ -1,6 +1,6 @@
 ---
 name: herdr-team
-description: "Orchestrate a multi-agent coding team inside Herdr (`HERDR_ENV=1`). Use when acting as a lead agent that should open its own Herdr tabs or panes, launch native coding agents (Claude Code, Codex, OpenCode, Gemini, Pi, etc.) in unattended/auto-permission mode, assign roles, delegate work, review diffs, and coordinate them via the `herdr` CLI."
+description: "Orchestrate a multi-agent coding team inside Herdr (running in a Herdr-managed pane). Use when acting as a lead agent that should open its own Herdr tabs or panes, launch native coding agents (Claude Code, Codex, OpenCode, Gemini, Pi, etc.) in unattended/auto-permission mode, assign roles, delegate work, review diffs, and coordinate them via the `herdr` CLI."
 ---
 
 # Herdr Team (Multi-Agent Lead Orchestrator)
@@ -14,11 +14,11 @@ You are the **lead orchestrator** running inside [Herdr](https://herdr.dev/). Co
 Before issuing any Herdr command, confirm you are inside a Herdr-managed pane:
 
 ```bash
-test "${HERDR_ENV:-}" = 1
-printf 'workspace=%s tab=%s pane=%s\n' "$HERDR_WORKSPACE_ID" "$HERDR_TAB_ID" "$HERDR_PANE_ID"
+test -n "${HERDR_WORKSPACE_ID:-}" && test -n "${HERDR_TAB_ID:-}"
+printf 'workspace=%s tab=%s pane=%s\n' "$HERDR_WORKSPACE_ID" "$HERDR_TAB_ID" "${HERDR_PANE_ID:-}"
 ```
 
-If `HERDR_ENV` is not `1`, stop and tell the user you are not running inside Herdr. Never inspect or control another Herdr session from outside Herdr.
+If the check fails, stop and tell the user you are not running inside Herdr. Never inspect or control another Herdr session from outside Herdr.
 
 ## 2. Inspect Existing Agents First
 
